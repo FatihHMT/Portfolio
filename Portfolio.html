@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio &amp; CV</title>
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--ink:#1b2430;--muted:#667085;--line:#e2e5ea;--acc:#1f4e79;--acc2:#e7eef6;--warn:#9a3f07;--warnbg:#fff3e8;--ok:#05603a;--okbg:#e9f7ef;--danger:#b42318}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header.top{display:flex;align-items:center;gap:12px;padding:0 16px;height:48px;background:var(--acc);color:#fff;position:sticky;top:0;z-index:20}
+header.top h1{font-size:16px;margin:0;font-weight:600}
+#status{margin-left:auto;font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#status.err{color:#ffd2cc;opacity:1}
+nav.tabs{display:flex;gap:4px;padding:6px 12px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:48px;z-index:19}
+nav.tabs button{border:0;background:none;padding:8px 12px;border-radius:6px;cursor:pointer;font:inherit;color:var(--muted);white-space:nowrap}
+nav.tabs button.on{background:var(--acc2);color:var(--acc);font-weight:600}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.g2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.g3{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}}
+label.f{display:block;font-size:12px;color:var(--muted);font-weight:600}
+label.f input,label.f select,label.f textarea{margin-top:4px}
+input[type=text],input[type=email],input[type=url],input[type=month],input[type=number],input[type=password],select,textarea{width:100%;padding:8px 10px;border:1px solid #cfd4dc;border-radius:7px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #9fbfe0;border-color:var(--acc)}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;user-select:none}
+.chk input{width:18px;height:18px}
+.hint{font-size:12px;color:var(--muted);font-weight:400}
+button.b{border:1px solid #cfd4dc;background:#fff;color:var(--ink);padding:8px 14px;border-radius:7px;cursor:pointer;font:inherit;font-weight:500}
+button.b:hover{background:#f6f7f9}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+button.p:hover{background:#183f63}
+button.d{color:var(--danger);border-color:#f1c0bb}
+button.b:disabled{opacity:.5;cursor:default}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar input[type=text]{max-width:280px}
+.toolbar select{width:auto}
+.pc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:box-shadow .15s}
+.pc:hover{box-shadow:0 3px 14px rgba(16,24,40,.08)}
+.pc h4{margin:0;font-size:15px}
+.pc .meta{font-size:12px;color:var(--muted)}
+.pc .sum{font-size:13px;color:#3a4553;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:#eef0f3;color:#475467;margin-right:4px}
+.badge.nda{background:#fdeceb;color:#a12b1f}
+.badge.cv{background:var(--acc2);color:var(--acc)}
+.badge.hl{background:#fff4d6;color:#8a5a00}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips span{font-size:11px;background:#f1f3f6;color:#475467;padding:2px 7px;border-radius:12px}
+.empty{text-align:center;padding:40px 16px;color:var(--muted)}
+.overlay{position:fixed;inset:0;background:rgba(16,24,40,.45);z-index:50;display:none;overflow:auto;padding:24px 12px}
+.overlay.on{display:block}
+.sheet{background:#fff;max-width:900px;margin:0 auto;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.sheet header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:-24px;background:#fff;border-radius:12px 12px 0 0;z-index:2}
+.sheet header h2{margin:0;font-size:16px;flex:1}
+.sheet .body{padding:18px;display:flex;flex-direction:column;gap:14px}
+.sheet footer{display:flex;gap:10px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);position:sticky;bottom:-24px;background:#fff;border-radius:0 0 12px 12px}
+@media(max-width:700px){.overlay{padding:0}.sheet{border-radius:0;min-height:100%}.sheet header{top:0}.sheet footer{bottom:0}}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;display:flex;flex-direction:column;gap:12px}
+legend{font-weight:600;font-size:13px;padding:0 6px;color:var(--acc)}
+fieldset.nda{border-color:#f2c4bf;background:#fffafa}
+fieldset.nda legend{color:#a12b1f}
+.alert{padding:10px 12px;border-radius:8px;font-size:13px;background:var(--warnbg);color:var(--warn);border:1px solid #f6d3b5}
+.alert.ok{background:var(--okbg);color:var(--ok);border-color:#b7e4c9}
+.alert.info{background:var(--acc2);color:var(--acc);border-color:#c6d7ea}
+.counter{font-size:11px;color:var(--muted);text-align:right}
+.counter.over{color:var(--danger);font-weight:600}
+.exp{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.exp{grid-template-columns:1fr}}
+.exp .opts{position:sticky;top:110px}
+@media(max-width:900px){.exp .opts{position:static}}
+.sel{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px}
+.sel label{display:flex;gap:8px;align-items:flex-start;padding:5px 4px;font-size:13px;border-radius:6px;cursor:pointer}
+.sel label:hover{background:#f6f7f9}
+.sel small{color:var(--muted);display:block}
+.pvwrap{background:#d6dae0;border-radius:10px;overflow:hidden;position:relative}
+.pvwrap iframe{border:0;width:794px;margin:0 auto;transform-origin:0 0;background:#fff;display:block}
+.stack{display:flex;flex-direction:column;gap:12px}
+code{background:#f1f3f6;padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Portfolio &amp; CV</h1>
+  <span id="status">…</span>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-v="projects" class="on">Projecten</button>
+  <button data-v="profile">Profiel</button>
+  <button data-v="cv">CV-export</button>
+  <button data-v="portfolio">Portfolio-export</button>
+  <button data-v="settings">Instellingen</button>
+</nav>
+
+<main>
+<!-- PROJECTEN -->
+<section class="view on" id="v-projects">
+  <div class="toolbar">
+    <button class="b p" id="btnNew">+ Nieuw project</button>
+    <input type="text" id="q" placeholder="Zoeken…">
+    <select id="fNda"><option value="">Alle projecten</option><option value="nda">Alleen NDA</option><option value="pub">Alleen openbaar</option></select>
+    <select id="fTag"><option value="">Alle tags</option></select>
+    <span class="hint" id="count"></span>
+  </div>
+  <div class="grid" id="plist"></div>
+</section>
+
+<!-- PROFIEL -->
+<section class="view" id="v-profile">
+  <div class="card">
+    <h3>Persoonsgegevens</h3>
+    <div class="g2">
+      <label class="f">Naam<input type="text" data-pk="name"></label>
+      <label class="f">Functietitel / propositie<input type="text" data-pk="title" placeholder="bijv. Freelance projectleider brandbeveiliging"></label>
+      <label class="f">E-mail<input type="email" data-pk="email"></label>
+      <label class="f">Telefoon<input type="text" data-pk="phone"></label>
+      <label class="f">Woonplaats / regio<input type="text" data-pk="location"></label>
+      <label class="f">Website<input type="text" data-pk="website"></label>
+      <label class="f">LinkedIn<input type="text" data-pk="linkedin" placeholder="linkedin.com/in/…"></label>
+      <label class="f">KvK-nummer<input type="text" data-pk="kvk"></label>
+      <label class="f">Beschikbaarheid<input type="text" data-pk="availability" placeholder="bijv. Per direct, 32–40 uur/week"></label>
+      <label class="f">Foto (URL, optioneel)<input type="text" data-pk="photo" placeholder="https://…/foto.jpg"></label>
+    </div>
+  </div>
+  <div class="card stack">
+    <h3>Profieltekst</h3>
+    <label class="f">Profiel <span class="hint">— 3 à 5 zinnen, komt bovenaan je CV</span><textarea data-pk="summary" rows="5"></textarea></label>
+    <div class="counter" id="sumCount"></div>
+  </div>
+  <div class="card stack">
+    <h3>Vaardigheden &amp; achtergrond</h3>
+    <p class="hint" style="margin:0">Eén item per regel. Bij werkervaring, opleiding en talen scheid je de velden met <code>|</code>.</p>
+    <div class="g2">
+      <label class="f">Kerncompetenties<textarea data-pk="skills" rows="6" placeholder="Projectleiding&#10;NFPA 20 / FM Global&#10;Engineering pompkamers"></textarea></label>
+      <label class="f">Software &amp; tools<textarea data-pk="software" rows="6" placeholder="AutoCAD&#10;Isah ERP&#10;MS Project"></textarea></label>
+    </div>
+    <label class="f">Werkervaring <span class="hint">— periode | functie | organisatie | korte toelichting (optioneel)</span><textarea data-pk="experience" rows="5" placeholder="2026 – heden | Zelfstandig projectleider | Eigen onderneming&#10;2018 – 2026 | Projectleider | Bedrijf BV | Engineering en realisatie van brandbluspompsets"></textarea></label>
+    <label class="f">Opleiding <span class="hint">— jaar | opleiding | instituut</span><textarea data-pk="education" rows="3" placeholder="2012 | HBO Werktuigbouwkunde | Hogeschool Rotterdam"></textarea></label>
+    <div class="g2">
+      <label class="f">Certificeringen &amp; cursussen<textarea data-pk="certs" rows="4" placeholder="VCA-VOL&#10;NFPA 20 training"></textarea></label>
+      <label class="f">Talen <span class="hint">— taal | niveau</span><textarea data-pk="languages" rows="4" placeholder="Nederlands | Moedertaal&#10;Engels | Vloeiend"></textarea></label>
+    </div>
+  </div>
+  <div class="row"><button class="b p" id="btnSaveProfile">Profiel opslaan</button><span class="hint" id="profMsg"></span></div>
+</section>
+
+<!-- CV EXPORT -->
+<section class="view" id="v-cv">
+  <div class="exp">
+    <div class="card opts stack">
+      <h3>CV (one-pager)</h3>
+      <div class="g2">
+        <label class="f">Taal labels<select id="cvLang"><option value="nl">Nederlands</option><option value="en">English</option></select></label>
+        <label class="f">Accentkleur<input type="color" id="cvAccent" value="#1f4e79" style="width:100%;height:38px;padding:2px"></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="cvAnon"> Alle klantnamen anonimiseren</label>
+      <label class="f">Max. aantal projecten<input type="number" id="cvMax" min="1" max="10" value="4"></label>
+      <label class="f">Tekstgrootte <span class="hint" id="cvFsLbl"></span><input type="range" id="cvFs" min="80" max="110" value="100"></label>
+      <label class="chk"><input type="checkbox" id="cvXp" checked> Werkervaring tonen</label>
+      <label class="chk"><input type="checkbox" id="cvEdu" checked> Opleiding tonen</label>
+      <label class="chk"><input type="checkbox" id="cvTools" checked> Tools per project tonen</label>
+      <div>
+        <div class="row" style="justify-content:space-between"><span class="f" style="font-size:12px;color:var(--muted);font-weight:600">Projecten (volgorde: uitgelicht → recent)</span><button class="b" id="cvReset" style="padding:3px 8px;font-size:12px">Standaard</button></div>
+        <div class="sel" id="cvSel"></div>
+      </div>
+      <div class="alert" id="cvWarn" hidden>De inhoud past niet op één A4. Verminder het aantal projecten, zet werkervaring/opleiding uit of verklein de tekst.</div>
+      <div class="row">
+        <button class="b p" id="cvPrint">Print / PDF</button>
+        <button class="b" id="cvOpen">Open in tabblad</button>
+        <button class="b" id="cvDl">Download HTML</button>
+      </div>
+      <p class="hint" style="margin:0">PDF: kies bij printen "Opslaan als PDF", papier A4, marges "Geen", achtergrondafbeeldingen aan.</p>
+    </div>
+    <div class="pvwrap" id="cvPv"></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO EXPORT -->
+<section class="view" id="v-portfolio">
+  <div class="exp">
+    <div class="card opts stack">
+      <h3>Projectportfolio</h3>
+      <div class="g2">
+        <label class="f">Taal labels<select id="pfLang"><option value="nl">Nederlands</option><option value="en">English</option></select></label>
+        <label class="f">Accentkleur<input type="color" id="pfAccent" value="#1f4e79" style="width:100%;height:38px;padding:2px"></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="pfAnon"> Alle klantnamen anonimiseren</label>
+      <label class="chk"><input type="checkbox" id="pfCover" checked> Voorblad</label>
+      <label class="chk"><input type="checkbox" id="pfIdx" checked> Projectoverzicht (tabel)</label>
+      <label class="chk"><input type="checkbox" id="pfProf" checked> Profieltekst op voorblad</label>
+      <label class="chk"><input type="checkbox" id="pfPage"> Elk project op nieuwe pagina</label>
+      <div class="g2">
+        <label class="f">Tag-filter<select id="pfTag"><option value="">Alle</option></select></label>
+        <label class="f">Vanaf jaar<input type="number" id="pfFrom" placeholder="bijv. 2015"></label>
+      </div>
+      <div>
+        <div class="row" style="justify-content:space-between"><span style="font-size:12px;color:var(--muted);font-weight:600">Projecten</span>
+          <span><button class="b" id="pfAll" style="padding:3px 8px;font-size:12px">Alles</button> <button class="b" id="pfNone" style="padding:3px 8px;font-size:12px">Niets</button></span></div>
+        <div class="sel" id="pfSel"></div>
+      </div>
+      <div class="row">
+        <button class="b p" id="pfPrint">Print / PDF</button>
+        <button class="b" id="pfOpen">Open in tabblad</button>
+      </div>
+      <div class="row">
+        <button class="b" id="pfDl">Download HTML</button>
+        <button class="b" id="pfMd">Download Markdown</button>
+      </div>
+    </div>
+    <div class="pvwrap" id="pfPv"></div>
+  </div>
+</section>
+
+<!-- INSTELLINGEN -->
+<section class="view" id="v-settings">
+  <div class="card stack">
+    <h3>GitHub-opslag</h3>
+    <div class="alert info">De tool (deze HTML) mag in een publieke repo met GitHub Pages staan. Zet je <b>data</b> in een aparte <b>privé</b>-repository: daarin staan ook de echte klantnamen van NDA-projecten.</div>
+    <div class="g2">
+      <label class="f">Eigenaar (gebruiker/organisatie)<input type="text" id="sOwner" placeholder="bijv. FatihHMT"></label>
+      <label class="f">Data-repository<input type="text" id="sRepo" placeholder="bijv. Portfolio-data"></label>
+      <label class="f">Branch<input type="text" id="sBranch" placeholder="main"></label>
+      <label class="f">Map in repository<input type="text" id="sFolder" placeholder="Portfolio"></label>
+    </div>
+    <label class="f">Personal access token <span class="hint">— fine-grained token, alleen deze repo, recht "Contents: Read and write". Wordt alleen in deze browser bewaard.</span><input type="password" id="sToken" autocomplete="off"></label>
+    <div class="row">
+      <button class="b p" id="sSave">Opslaan &amp; laden</button>
+      <button class="b" id="sTest">Test verbinding</button>
+      <button class="b d" id="sClear">Token wissen (lokale modus)</button>
+    </div>
+    <div id="sMsg"></div>
+    <p class="hint" style="margin:0">Structuur in de repo: <code>&lt;map&gt;/Profile.md</code> en <code>&lt;map&gt;/Projects/&lt;project&gt;.md</code>. Zonder token werkt de tool lokaal in deze browser.</p>
+  </div>
+  <div class="card stack">
+    <h3>Import &amp; back-up</h3>
+    <div class="row">
+      <button class="b" id="bBackup">Download back-up (.json)</button>
+      <label class="b" style="display:inline-block">Back-up terugzetten<input type="file" id="bRestore" accept=".json" hidden></label>
+      <label class="b" style="display:inline-block">Importeer .md-projecten<input type="file" id="bImport" accept=".md,.markdown,text/markdown" multiple hidden></label>
+      <button class="b" id="bPush" hidden>Lokale data naar GitHub kopiëren</button>
+    </div>
+    <div id="bMsg" class="hint"></div>
+  </div>
+</section>
+</main>
+
+<!-- PROJECT EDITOR -->
+<div class="overlay" id="ed">
+  <div class="sheet">
+    <header><h2 id="edTitle">Project</h2><button class="b" id="edClose">✕</button></header>
+    <div class="body">
+      <fieldset><legend>Project</legend>
+        <label class="f">Projecttitel *<input type="text" data-k="title" placeholder="bijv. Prefab pompkamer met dieselgedreven sprinklerpompset"></label>
+        <div class="g3">
+          <label class="f">Rol<input type="text" data-k="role" placeholder="bijv. Projectleider"></label>
+          <label class="f">Start<input type="month" data-k="start"></label>
+          <label class="f">Eind <span class="hint">(leeg = lopend)</span><input type="month" data-k="end"></label>
+        </div>
+        <div class="g3">
+          <label class="f">Soort opdracht<select data-k="engagement"><option>ZZP</option><option>Detachering</option><option>Loondienst</option><option>Eigen initiatief</option></select></label>
+          <label class="f">Projectomvang <span class="hint">(optioneel)</span><input type="text" data-k="scale" placeholder="bijv. € 1,2 mln / 3 pompsets"></label>
+          <label class="f">Teamgrootte <span class="hint">(optioneel)</span><input type="text" data-k="team" placeholder="bijv. 6 personen"></label>
+        </div>
+      </fieldset>
+
+      <fieldset><legend>Opdrachtgever &amp; locatie</legend>
+        <div class="g2">
+          <label class="f">Opdrachtgever (echte naam)<input type="text" data-k="client"></label>
+          <label class="f">Sector<input type="text" data-k="sector" list="dlSector" placeholder="bijv. petrochemie"></label>
+          <label class="f">Locatie (exact)<input type="text" data-k="location" placeholder="bijv. Botlek, Rotterdam"></label>
+          <label class="f">Regio / land <span class="hint">(getoond bij NDA)</span><input type="text" data-k="region" placeholder="bijv. Zuid-Holland"></label>
+        </div>
+        <label class="chk"><input type="checkbox" data-k="confidential" id="edConf"> Vertrouwelijk — opdrachtgever valt onder NDA</label>
+      </fieldset>
+
+      <fieldset class="nda" id="edNda"><legend>Anonimisering (NDA)</legend>
+        <div class="g2">
+          <label class="f">Type organisatie<input type="text" data-k="clientType" list="dlType" placeholder="bijv. Multinational"></label>
+          <div style="display:flex;align-items:flex-end"><button class="b" id="edGen" type="button">Genereer geanonimiseerde naam</button></div>
+        </div>
+        <label class="f">Geanonimiseerde opdrachtgever <span class="hint">— verschijnt in exports i.p.v. de echte naam</span><input type="text" data-k="clientAlias" placeholder="bijv. Multinational – petrochemie, Zuid-Holland"></label>
+        <label class="f">Extra te verbergen termen <span class="hint">— komma-gescheiden; optioneel vervanging met <code>=</code>, bijv. <code>Pernis=Rotterdam-regio, Projectnaam X</code></span><input type="text" data-k="ndaTerms" data-t="csv"></label>
+        <div class="hint">In exports worden de echte klantnaam en deze termen automatisch vervangen in titel, teksten en bullets. De exacte locatie wordt vervangen door de regio.</div>
+      </fieldset>
+      <div class="alert" id="edLeak" hidden></div>
+
+      <fieldset><legend>Inhoud</legend>
+        <label class="f">Korte samenvatting voor CV <span class="hint">— 1 à 2 zinnen, resultaatgericht</span><textarea data-k="summary" rows="3"></textarea></label>
+        <div class="counter" id="edSumCount"></div>
+        <label class="f">Opdracht / context<textarea data-k="assignment" rows="4" placeholder="Wat was de vraag van de opdrachtgever, wat was de uitdaging?"></textarea></label>
+        <label class="f">Werkzaamheden <span class="hint">— één per regel</span><textarea data-k="activities" data-t="list" rows="5"></textarea></label>
+        <label class="f">Resultaten <span class="hint">— één per regel, liefst meetbaar</span><textarea data-k="results" data-t="list" rows="4"></textarea></label>
+        <div class="g2">
+          <label class="f">Tags / vakgebieden <span class="hint">(komma-gescheiden)</span><input type="text" data-k="tags" data-t="csv" placeholder="Projectleiding, Engineering, Brandbeveiliging"></label>
+          <label class="f">Normen &amp; tools <span class="hint">(komma-gescheiden)</span><input type="text" data-k="tools" data-t="csv" placeholder="NFPA 20, FM Global, AutoCAD"></label>
+        </div>
+        <label class="f">Interne notities <span class="hint">— worden nooit geëxporteerd</span><textarea data-k="notes" rows="3"></textarea></label>
+      </fieldset>
+
+      <fieldset><legend>Gebruik in exports</legend>
+        <div class="row" style="gap:20px">
+          <label class="chk"><input type="checkbox" data-k="inCV"> Opnemen in CV</label>
+          <label class="chk"><input type="checkbox" data-k="highlight"> Uitgelicht (bovenaan in CV)</label>
+          <label class="chk"><input type="checkbox" data-k="inPortfolio"> Opnemen in portfolio</label>
+        </div>
+      </fieldset>
+    </div>
+    <footer>
+      <button class="b p" id="edSave">Opslaan</button>
+      <button class="b" id="edCancel">Annuleren</button>
+      <span style="flex:1"></span>
+      <button class="b" id="edDup">Dupliceren</button>
+      <button class="b d" id="edDel">Verwijderen</button>
+    </footer>
+  </div>
+</div>
+
+<datalist id="dlSector">
+  <option>petrochemie</option><option>chemie</option><option>olie &amp; gas</option><option>energie</option><option>datacenters</option><option>logistiek &amp; distributie</option><option>farmacie</option><option>voedingsmiddelenindustrie</option><option>vastgoed</option><option>infrastructuur</option><option>maritiem &amp; offshore</option><option>utiliteitsbouw</option><option>industrie</option><option>overheid</option><option>zorg</option>
+</datalist>
+<datalist id="dlType">
+  <option>Multinational</option><option>Internationaal industrieel bedrijf</option><option>Groot Nederlands bedrijf</option><option>Middelgroot bedrijf</option><option>Overheidsorganisatie</option><option>Ingenieursbureau</option><option>Installatiebedrijf</option><option>Vastgoedeigenaar</option><option>Logistiek dienstverlener</option><option>Fabrikant</option>
+</datalist>
+
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const slug=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'project';
+const safeName=s=>String(s).replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim();
+const lines=t=>String(t||'').split('\n').map(l=>l.replace(/^\s*[-*•]\s+/,'').trim()).filter(Boolean);
+const csv=t=>String(t||'').split(',').map(s=>s.trim()).filter(Boolean);
+function setStatus(t,err){const s=$('#status');s.textContent=t;s.classList.toggle('err',!!err)}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+/* ---------- config & storage ---------- */
+let cfg=Object.assign({owner:'',repo:'',branch:'main',folder:'Portfolio',token:''},LS.get('pf_cfg',{}));
+const isGH=()=>!!(cfg.owner&&cfg.repo&&cfg.token);
+const fp=p=>{const f=(cfg.folder||'').replace(/^\/+|\/+$/g,'');return f?f+'/'+p:p};
+
+function b64enc(str){const by=new TextEncoder().encode(str);let bin='';for(let i=0;i<by.length;i+=0x8000)bin+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(bin)}
+function b64dec(b){const bin=atob(b.replace(/\s/g,''));const by=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);return new TextDecoder().decode(by)}
+async function ghApi(url,opt={}){
+  const r=await fetch(url,Object.assign({cache:'no-store'},opt,{headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}}));
+  if(r.status===404&&(!opt.method||opt.method==='GET'))return null;
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}
+    if(r.status===409||r.status===422&&/sha/i.test(m))m+=' — het bestand is elders gewijzigd. Herlaad de pagina.';
+    throw new Error('GitHub '+r.status+': '+m)}
+  return r.status===204?{}:r.json();
+}
+function ghUrl(path,get){return `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`+(get?`?ref=${encodeURIComponent(cfg.branch||'main')}&t=${Date.now()}`:'')}
+const store={
+  async list(dir){
+    if(isGH()){const r=await ghApi(ghUrl(dir,true));return Array.isArray(r)?r.filter(f=>f.type==='file'&&/\.md$/i.test(f.name)).map(f=>f.path):[]}
+    const f=LS.get('pf_files',{});return Object.keys(f).filter(p=>p.startsWith(dir+'/')&&!p.slice(dir.length+1).includes('/'));
+  },
+  async read(path){
+    if(isGH()){const r=await ghApi(ghUrl(path,true));return r&&r.content!=null?{text:b64dec(r.content),sha:r.sha}:null}
+    const f=LS.get('pf_files',{});return path in f?{text:f[path],sha:null}:null;
+  },
+  async write(path,text,sha,msg){
+    if(isGH()){const body={message:msg||'Update '+path,content:b64enc(text),branch:cfg.branch||'main'};if(sha)body.sha=sha;
+      const r=await ghApi(ghUrl(path),{method:'PUT',body:JSON.stringify(body)});return r.content.sha}
+    const f=LS.get('pf_files',{});f[path]=text;LS.set('pf_files',f);return null;
+  },
+  async remove(path,sha){
+    if(isGH()){if(sha)await ghApi(ghUrl(path),{method:'DELETE',body:JSON.stringify({message:'Delete '+path,sha,branch:cfg.branch||'main'})});return}
+    const f=LS.get('pf_files',{});delete f[path];LS.set('pf_files',f);
+  }
+};
+
+/* ---------- markdown (de)serialisatie ---------- */
+function fmVal(v){if(Array.isArray(v))return JSON.stringify(v);if(typeof v==='boolean')return String(v);return String(v??'').replace(/\r?\n/g,' ').trim()}
+function toMd(meta,sections){
+  let s='---\n';for(const[k,v]of Object.entries(meta))s+=`${k}: ${fmVal(v)}\n`;s+='---\n';
+  for(const[h,v]of sections){const body=Array.isArray(v)?v.filter(x=>String(x).trim()).map(x=>'- '+String(x).trim()).join('\n'):String(v??'').trim();s+=`\n## ${h}\n\n${body}\n`}
+  return s;
+}
+function parseMd(text){
+  const meta={},sec={};let body=String(text).replace(/\r\n/g,'\n');
+  const m=body.match(/^---\n([\s\S]*?)\n---\n?/);
+  if(m){for(const line of m[1].split('\n')){const i=line.indexOf(':');if(i<1)continue;const k=line.slice(0,i).trim();let v=line.slice(i+1).trim();
+      if(v==='true')v=true;else if(v==='false')v=false;else if(v.startsWith('[')){try{v=JSON.parse(v)}catch(e){}}meta[k]=v}
+    body=body.slice(m[0].length)}
+  const parts=body.split(/^##[ \t]+(.+)$/m);for(let i=1;i<parts.length;i+=2)sec[parts[i].trim()]=(parts[i+1]||'').trim();
+  return{meta,sec};
+}
+const PSEC=[['Samenvatting','summary','text'],['Opdracht','assignment','text'],['Werkzaamheden','activities','list'],['Resultaten','results','list'],['Interne notities','notes','text']];
+const PMETA=['id','title','role','start','end','engagement','client','confidential','clientAlias','clientType','sector','location','region','scale','team','tags','tools','ndaTerms','inCV','highlight','inPortfolio','updated'];
+const PBOOL=['confidential','inCV','highlight','inPortfolio'],PARR=['tags','tools','ndaTerms'];
+function newProject(){return{id:'',title:'',role:'',start:'',end:'',engagement:'ZZP',client:'',confidential:false,clientAlias:'',clientType:'',sector:'',location:'',region:'',scale:'',team:'',tags:[],tools:[],ndaTerms:[],inCV:true,highlight:false,inPortfolio:true,updated:'',summary:'',assignment:'',activities:[],results:[],notes:'',path:null,sha:null}}
+function projToMd(p){const meta={};PMETA.forEach(k=>meta[k]=p[k]??'');meta.updated=new Date().toISOString().slice(0,10);return toMd(meta,PSEC.map(([h,k])=>[h,p[k]]))}
+function mdToProj(text){
+  const{meta,sec}=parseMd(text);const p=newProject();
+  for(const k of PMETA)if(k in meta)p[k]=meta[k];
+  PARR.forEach(k=>{if(!Array.isArray(p[k]))p[k]=csv(p[k])});
+  PBOOL.forEach(k=>p[k]=p[k]===true||p[k]==='true');
+  PSEC.forEach(([h,k,t])=>{const v=sec[h]||'';p[k]=t==='list'?lines(v):v});
+  ['title','role','start','end','client','clientAlias','sector','location','region','scale','team','clientType','engagement'].forEach(k=>p[k]=String(p[k]??''));
+  return p;
+}
+const PRSEC=[['Profiel','summary','text'],['Kerncompetenties','skills','list'],['Werkervaring','experience','list'],['Opleiding','education','list'],['Certificeringen','certs','list'],['Talen','languages','list'],['Software & tools','software','list']];
+const PRMETA=['name','title','email','phone','location','website','linkedin','kvk','availability','photo'];
+function emptyProfile(){const p={};PRMETA.forEach(k=>p[k]='');PRSEC.forEach(([,k,t])=>p[k]=t==='list'?[]:'');return p}
+function profToMd(p){const meta={};PRMETA.forEach(k=>meta[k]=p[k]??'');return toMd(meta,PRSEC.map(([h,k])=>[h,p[k]]))}
+function mdToProf(text){const{meta,sec}=parseMd(text);const p=emptyProfile();PRMETA.forEach(k=>{if(k in meta)p[k]=String(meta[k])});PRSEC.forEach(([h,k,t])=>{const v=sec[h]||'';p[k]=t==='list'?lines(v):v});return p}
+
+/* ---------- state ---------- */
+const S={profile:emptyProfile(),profileSha:null,projects:[]};
+const sortProjects=a=>a.slice().sort((x,y)=>((y.end||'9999-99')+(y.start||'')).localeCompare((x.end||'9999-99')+(x.start||'')));
+
+async function loadAll(){
+  setStatus('Laden…');
+  try{
+    const pr=await store.read(fp('Profile.md'));
+    S.profile=pr?mdToProf(pr.text):emptyProfile();S.profileSha=pr?pr.sha:null;
+    const paths=await store.list(fp('Projects'));const out=[];const q=[...paths];
+    await Promise.all(Array.from({length:6},async()=>{while(q.length){const path=q.shift();const r=await store.read(path);if(r){const p=mdToProj(r.text);p.path=path;p.sha=r.sha;if(!p.id)p.id=path.split('/').pop().replace(/\.md$/i,'');out.push(p)}}}));
+    S.projects=sortProjects(out);
+    setStatus(isGH()?`GitHub · ${cfg.owner}/${cfg.repo}`:'Lokale modus · alleen deze browser');
+  }catch(e){setStatus('Fout bij laden',true);alert(e.message)}
+  renderAll();
+}
+
+/* ---------- tabs ---------- */
+let curView='projects';
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showView(b.dataset.v)});
+function showView(v){curView=v;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  if(v==='cv')renderCvOpts(),updateCv();if(v==='portfolio')renderPfOpts(),updatePf();if(v==='settings')fillSettings();window.scrollTo(0,0)}
+function renderAll(){renderList();fillProfile();if(curView==='cv')renderCvOpts(),updateCv();if(curView==='portfolio')renderPfOpts(),updatePf();if(curView==='settings')fillSettings()}
+
+/* ---------- labels ---------- */
+const MON={nl:['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+const L={
+ nl:{profile:'Profiel',skills:'Kerncompetenties',projects:'Geselecteerde projecten',experience:'Werkervaring',education:'Opleiding',certs:'Certificeringen',languages:'Talen',software:'Software & tools',contact:'Contact',present:'heden',client:'Opdrachtgever',role:'Rol',period:'Periode',location:'Locatie',sector:'Sector',assignment:'Opdracht',activities:'Werkzaamheden',results:'Resultaten',tools:'Normen & tools',scale:'Omvang',team:'Team',engagement:'Type',ndaNote:'Opdrachtgevers van projecten onder geheimhoudingsplicht zijn geanonimiseerd. Referenties zijn op aanvraag beschikbaar.',conf:'(vertrouwelijk)',clientRef:'de opdrachtgever',portfolio:'Projectportfolio',overview:'Projectoverzicht',availability:'Beschikbaarheid',kvk:'KvK',project:'Project',nProjects:n=>n+(n===1?' project':' projecten'),print:'Print / PDF',
+   eng:{'ZZP':'Freelance','Detachering':'Detachering','Loondienst':'Loondienst','Eigen initiatief':'Eigen initiatief'}},
+ en:{profile:'Profile',skills:'Core competencies',projects:'Selected projects',experience:'Experience',education:'Education',certs:'Certifications',languages:'Languages',software:'Software & tools',contact:'Contact',present:'present',client:'Client',role:'Role',period:'Period',location:'Location',sector:'Sector',assignment:'Assignment',activities:'Activities',results:'Results',tools:'Standards & tools',scale:'Scale',team:'Team',engagement:'Type',ndaNote:'Client names of projects under non-disclosure agreements have been anonymised. References are available on request.',conf:'(confidential)',clientRef:'the client',portfolio:'Project portfolio',overview:'Project overview',availability:'Availability',kvk:'Chamber of Commerce',project:'Project',nProjects:n=>n+(n===1?' project':' projects'),print:'Print / PDF',
+   eng:{'ZZP':'Freelance','Detachering':'Secondment','Loondienst':'Employed','Eigen initiatief':'Own initiative'}}
+};
+function fmtMonth(m,lang){if(!m)return'';const[y,mo]=m.split('-');return mo?MON[lang][+mo-1]+' '+y:y}
+function period(p,lang){const a=fmtMonth(p.start,lang),b=p.end?fmtMonth(p.end,lang):L[lang].present;if(!a)return p.end?b:'';if(p.end&&p.start===p.end)return a;return a+' – '+b}
+
+/* ---------- anonimisering ---------- */
+const isAnon=(p,o)=>!!(o.anonAll||p.confidential);
+function autoAlias(p){const t=(p.clientType||'').trim()||'Opdrachtgever';const s=(p.sector||'').trim();const r=(p.region||'').trim();return t+(s?' – '+s:'')+(r?', '+r:'')}
+function clientName(p,o){if(!isAnon(p,o))return p.client||p.clientAlias||'';return p.clientAlias||autoAlias(p)}
+function locName(p,o){return isAnon(p,o)?(p.region||''):(p.location||p.region||'')}
+function scrubber(p,o){
+  if(!isAnon(p,o))return s=>String(s||'');
+  const pairs=[];
+  if(p.client&&p.client.trim().length>1)pairs.push([p.client.trim(),L[o.lang].clientRef]);
+  if(p.location&&p.region&&p.location.trim().length>2)pairs.push([p.location.trim(),p.region.trim()]);
+  (p.ndaTerms||[]).forEach(t=>{const i=t.indexOf('=');const a=(i<0?t:t.slice(0,i)).trim(),b=i<0?'':t.slice(i+1).trim();if(a.length>1)pairs.push([a,b||L[o.lang].conf])});
+  pairs.sort((a,b)=>b[0].length-a[0].length);
+  if(!pairs.length)return s=>String(s||'');
+  const re=new RegExp(pairs.map(x=>reEsc(x[0])).join('|'),'gi');
+  return s=>String(s||'').replace(re,m=>{const f=pairs.find(x=>x[0].toLowerCase()===m.toLowerCase());return f?f[1]:m});
+}
+function leaks(p){
+  const terms=[];if(p.client&&p.client.trim().length>1)terms.push(p.client.trim());
+  (p.ndaTerms||[]).forEach(t=>{const a=t.split('=')[0].trim();if(a.length>1)terms.push(a)});
+  const fields=[['Titel',p.title],['Samenvatting',p.summary],['Opdracht',p.assignment],['Werkzaamheden',(p.activities||[]).join('\n')],['Resultaten',(p.results||[]).join('\n')],['Tags',(p.tags||[]).concat(p.tools||[]).join(',')]];
+  const hits=[];terms.forEach(t=>{const re=new RegExp(reEsc(t),'i');const f=fields.filter(([,v])=>re.test(v||'')).map(([n])=>n);if(f.length)hits.push(`“${t}” in ${f.join(', ')}`)});
+  return hits;
+}
+
+/* ---------- projectlijst ---------- */
+function allTags(){const s=new Set();S.projects.forEach(p=>(p.tags||[]).forEach(t=>s.add(t)));return[...s].sort((a,b)=>a.localeCompare(b))}
+function fillTagSelect(sel){const v=sel.value;sel.innerHTML='<option value="">'+(sel.id==='fTag'?'Alle tags':'Alle')+'</option>'+allTags().map(t=>`<option>${esc(t)}</option>`).join('');sel.value=v}
+['#q','#fNda','#fTag'].forEach(s=>$(s).addEventListener('input',renderList));
+function renderList(){
+  fillTagSelect($('#fTag'));
+  const q=$('#q').value.trim().toLowerCase(),nda=$('#fNda').value,tag=$('#fTag').value;
+  const list=S.projects.filter(p=>{if(nda==='nda'&&!p.confidential)return false;if(nda==='pub'&&p.confidential)return false;if(tag&&!(p.tags||[]).includes(tag))return false;
+    if(q){const hay=[p.title,p.client,p.clientAlias,p.role,p.sector,p.summary,(p.tags||[]).join(' '),(p.tools||[]).join(' ')].join(' ').toLowerCase();if(!hay.includes(q))return false}return true});
+  $('#count').textContent=`${list.length} van ${S.projects.length}`;
+  if(!S.projects.length){$('#plist').innerHTML=`<div class="empty" style="grid-column:1/-1"><p><b>Nog geen projecten.</b></p><p>Leg je ervaring project voor project vast; daarna genereer je er een CV of portfolio uit.</p><p><button class="b p" onclick="openEditor()">+ Eerste project</button> <button class="b" onclick="addSample()">Voorbeeldproject toevoegen</button></p></div>`;return}
+  $('#plist').innerHTML=list.map(p=>`<div class="pc" data-id="${esc(p.id)}">
+    <div>${p.confidential?'<span class="badge nda">NDA</span>':''}${p.highlight?'<span class="badge hl">★ Uitgelicht</span>':''}${p.inCV?'<span class="badge cv">CV</span>':''}${!p.inPortfolio?'<span class="badge">niet in portfolio</span>':''}</div>
+    <h4>${esc(p.title||'(zonder titel)')}</h4>
+    <div class="meta">${esc(period(p,'nl'))}${p.role?' · '+esc(p.role):''}</div>
+    <div class="meta">${esc(p.client||'—')}${p.confidential?' → <i>'+esc(p.clientAlias||autoAlias(p))+'</i>':''}</div>
+    ${p.summary?`<div class="sum">${esc(p.summary)}</div>`:''}
+    <div class="chips">${(p.tags||[]).slice(0,6).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('')||'<div class="empty" style="grid-column:1/-1">Geen projecten gevonden.</div>';
+}
+$('#plist').addEventListener('click',e=>{const c=e.target.closest('.pc');if(c)openEditor(S.projects.find(p=>p.id===c.dataset.id))});
+$('#btnNew').onclick=()=>openEditor();
+
+/* ---------- editor ---------- */
+let edP=null,edDirty=false;
+function openEditor(p){
+  edP=p?JSON.parse(JSON.stringify(p)):newProject();
+  $('#edTitle').textContent=p?'Project bewerken':'Nieuw project';
+  $$('#ed [data-k]').forEach(el=>{const k=el.dataset.k,v=edP[k];
+    if(el.type==='checkbox')el.checked=!!v;else if(el.dataset.t==='list')el.value=(v||[]).join('\n');else if(el.dataset.t==='csv')el.value=(v||[]).join(', ');else el.value=v??''});
+  $('#edDel').hidden=!p;$('#edDup').hidden=!p;edDirty=false;edRefresh();
+  $('#ed').classList.add('on');document.body.style.overflow='hidden';$('#ed').scrollTop=0;
+}
+function edRead(){const p=edP;$$('#ed [data-k]').forEach(el=>{const k=el.dataset.k;
+  if(el.type==='checkbox')p[k]=el.checked;else if(el.dataset.t==='list')p[k]=lines(el.value);else if(el.dataset.t==='csv')p[k]=csv(el.value);else p[k]=el.value.trim()});return p}
+function edRefresh(){const p=edRead();$('#edNda').hidden=!p.confidential;
+  const n=(p.summary||'').length;const c=$('#edSumCount');c.textContent=n+' / 240 tekens';c.classList.toggle('over',n>240);
+  const w=$('#edLeak');const msgs=[];
+  if(p.confidential){const h=leaks(p);if(h.length)msgs.push('Vertrouwelijke termen gevonden: '+h.map(esc).join('; ')+'. In exports wordt de klantnaam in lopende tekst vervangen door “de opdrachtgever” en worden overige termen vervangen.');
+    if(!p.clientAlias)msgs.push('Geen geanonimiseerde naam ingevuld; exports gebruiken: <b>'+esc(autoAlias(p))+'</b>.');
+    if(p.location&&!p.region)msgs.push('Vul een regio in; de exacte locatie wordt bij NDA niet getoond.')}
+  w.hidden=!msgs.length;w.innerHTML=msgs.join('<br>');
+}
+$('#ed').addEventListener('input',()=>{edDirty=true;edRefresh()});
+$('#ed').addEventListener('change',()=>{edDirty=true;edRefresh()});
+$('#edGen').onclick=()=>{const p=edRead();$('#ed [data-k=clientAlias]').value=autoAlias(p);edDirty=true;edRefresh()};
+function closeEditor(force){if(!force&&edDirty&&!confirm('Wijzigingen niet opgeslagen. Toch sluiten?'))return;$('#ed').classList.remove('on');document.body.style.overflow='';edP=null}
+$('#edClose').onclick=()=>closeEditor();$('#edCancel').onclick=()=>closeEditor();
+$('#ed').addEventListener('click',e=>{if(e.target.id==='ed')closeEditor()});
+$('#edSave').onclick=async()=>{const p=edRead();if(!p.title){alert('Vul een projecttitel in.');return}
+  const b=$('#edSave');b.disabled=true;b.textContent='Opslaan…';
+  try{await saveProject(p);closeEditor(true);renderList()}catch(e){alert('Opslaan mislukt: '+e.message)}finally{b.disabled=false;b.textContent='Opslaan'}};
+$('#edDel').onclick=async()=>{if(!confirm('Project "'+edP.title+'" definitief verwijderen?'))return;
+  try{await store.remove(edP.path,edP.sha);S.projects=S.projects.filter(x=>x.id!==edP.id);closeEditor(true);renderList()}catch(e){alert('Verwijderen mislukt: '+e.message)}};
+$('#edDup').onclick=()=>{const p=edRead();const c=JSON.parse(JSON.stringify(p));c.id='';c.path=null;c.sha=null;c.title=p.title+' (kopie)';closeEditor(true);openEditor(null);
+  edP=c;$$('#ed [data-k]').forEach(el=>{const k=el.dataset.k,v=c[k];if(el.type==='checkbox')el.checked=!!v;else if(el.dataset.t==='list')el.value=(v||[]).join('\n');else if(el.dataset.t==='csv')el.value=(v||[]).join(', ');else el.value=v??''});edDirty=true;edRefresh()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ed').classList.contains('on'))closeEditor()});
+
+async function saveProject(p){
+  if(!p.path){let base=slug((p.start||new Date().toISOString().slice(0,7))+'-'+p.title),id=base,n=2;
+    while(S.projects.some(x=>x.id===id))id=base+'-'+n++;p.id=id;p.path=fp('Projects/'+id+'.md')}
+  p.updated=new Date().toISOString().slice(0,10);
+  p.sha=await store.write(p.path,projToMd(p),p.sha,'Project bijgewerkt: '+p.id);
+  const i=S.projects.findIndex(x=>x.id===p.id);if(i>=0)S.projects[i]=p;else S.projects.push(p);
+  S.projects=sortProjects(S.projects);
+}
+async function addSample(){const p=Object.assign(newProject(),{title:'Prefab pompkamer met dieselgedreven sprinklerpompset',role:'Projectleider',start:'2024-02',end:'2024-11',client:'Voorbeeld Chemie BV',confidential:true,clientType:'Internationaal industrieel bedrijf',sector:'chemie',location:'Botlek',region:'Zuid-Holland',scale:'2 pompsets, 2.000 m³/h',team:'5 personen',
+  tags:['Projectleiding','Brandbeveiliging','Engineering'],tools:['NFPA 20','FM Global','AutoCAD'],inCV:true,highlight:true,
+  summary:'Eindverantwoordelijk voor ontwerp, bouw en FAT van een prefab pompkamer voor Voorbeeld Chemie BV, opgeleverd binnen planning en budget.',
+  assignment:'De opdrachtgever had een nieuwe sprinklerwatervoorziening nodig die tijdens bedrijfsvoering geplaatst kon worden.',
+  activities:['Opstellen basis- en detailengineering volgens NFPA 20','Aansturen van engineering, inkoop en productie','Organiseren en begeleiden van de FAT met verzekeraar'],
+  results:['Oplevering 2 weken voor planning','FM-goedkeuring zonder bevindingen']});
+  p.clientAlias=autoAlias(p);try{await saveProject(p);renderList()}catch(e){alert(e.message)}}
+
+/* ---------- profiel ---------- */
+function fillProfile(){const P=S.profile;$$('[data-pk]').forEach(el=>{const k=el.dataset.pk,v=P[k];el.value=Array.isArray(v)?v.join('\n'):(v??'')});profCount()}
+function readProfile(){const P=S.profile;$$('[data-pk]').forEach(el=>{const k=el.dataset.pk;P[k]=Array.isArray(P[k])?lines(el.value):el.value.trim()});return P}
+function profCount(){const n=$('[data-pk=summary]').value.length;const c=$('#sumCount');c.textContent=n+' tekens (advies: 300 – 600)';c.classList.toggle('over',n>700)}
+$('[data-pk=summary]').addEventListener('input',profCount);
+$('#btnSaveProfile').onclick=async()=>{const b=$('#btnSaveProfile');b.disabled=true;$('#profMsg').textContent='Opslaan…';
+  try{readProfile();S.profileSha=await store.write(fp('Profile.md'),profToMd(S.profile),S.profileSha,'Profiel bijgewerkt');$('#profMsg').textContent='Opgeslagen ✓'}
+  catch(e){$('#profMsg').textContent='';alert('Opslaan mislukt: '+e.message)}finally{b.disabled=false}};
+
+/* ---------- export: gedeeld ---------- */
+const pipe=s=>String(s).split('|').map(x=>x.trim());
+const para=s=>String(s||'').trim().split(/\n{2,}/).map(x=>`<p>${esc(x).replace(/\n/g,'<br>')}</p>`).join('');
+const url=s=>String(s||'').replace(/^https?:\/\//,'').replace(/\/$/,'');
+function docShell(title,css,body,accent,fs,preview,lang){
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>:root{--a:${accent};--fs:${fs}}${css}
+.tb{position:fixed;top:12px;right:12px;z-index:9}.tb button{font:600 13px system-ui,sans-serif;background:var(--a);color:#fff;border:0;border-radius:6px;padding:9px 14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+@media print{.tb{display:none}}${preview?'.tb{display:none}body{background:#fff!important}.page,.doc{margin:0!important;box-shadow:none!important}':''}</style></head><body>
+<div class="tb"><button onclick="print()">${esc(L[lang].print)}</button></div>${body}</body></html>`;
+}
+
+/* ---------- CV ---------- */
+const CV_CSS=`*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Segoe UI",Calibri,"Helvetica Neue",Arial,sans-serif;color:#1d2733;background:#d6dae0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:A4;margin:0}
+.page{width:210mm;min-height:297mm;margin:20px auto;background:#fff;display:grid;grid-template-columns:63mm 1fr;font-size:calc(9.2pt*var(--fs));line-height:1.38;box-shadow:0 3px 16px rgba(0,0,0,.18)}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none}}
+.side{background:#eef3f8;background:color-mix(in srgb,var(--a) 8%,#fff);padding:13mm 7mm 11mm 10mm}
+.main{padding:13mm 11mm 11mm 9mm;display:flex;flex-direction:column}
+h1{font-size:calc(21pt*var(--fs));margin:0;letter-spacing:-.2px;line-height:1.1;color:#141c26}
+.ttl{color:var(--a);font-size:calc(11pt*var(--fs));font-weight:600;margin:1.5mm 0 0}
+h2{font-size:calc(8.2pt*var(--fs));text-transform:uppercase;letter-spacing:1.3px;color:var(--a);margin:5mm 0 2mm;padding-bottom:1mm;border-bottom:.7pt solid #c9d6e4;border-bottom-color:color-mix(in srgb,var(--a) 30%,#fff)}
+.side h2:first-of-type{margin-top:0}
+.photo{width:30mm;height:30mm;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6mm;border:1mm solid #fff}
+.side ul{margin:0;padding-left:3.4mm}.side li{margin:.5mm 0}
+.ci{margin:.9mm 0;word-break:break-word}.ci small{display:block;color:#6b7380;font-size:.8em;text-transform:uppercase;letter-spacing:.6px}
+.lang{display:flex;justify-content:space-between;gap:2mm;margin:.6mm 0}.lang span:last-child{color:#5b6573}
+.tg{display:flex;flex-wrap:wrap;gap:1mm}.tg span{font-size:.86em;padding:.3mm 1.8mm;border-radius:3mm;background:#fff;border:.5pt solid #c9d6e4}
+.sum p{margin:0 0 1.5mm}
+.proj{margin:0 0 3mm;break-inside:avoid}
+.ph{display:flex;justify-content:space-between;gap:3mm;align-items:baseline}
+.pt{font-weight:700;font-size:1.04em;color:#141c26}
+.pp{color:#5b6573;white-space:nowrap;font-size:.9em}
+.pm{color:var(--a);font-size:.9em;margin:.3mm 0 .7mm;font-weight:600}
+.pm i{font-weight:400;color:#6b7380;font-style:normal}
+.ps{margin:0}
+.pk{font-size:.82em;color:#6b7380;margin-top:.6mm}
+.xp{display:grid;grid-template-columns:25mm 1fr;gap:1.2mm 3mm}
+.xp .d{color:#5b6573;font-size:.92em}.xp b{font-weight:600}.xp .o{color:#5b6573}.xp .n{font-size:.92em;color:#3d4753}
+.note{margin-top:auto;padding-top:4mm;font-size:.78em;color:#7a828d;font-style:italic}`;
+function cvSelectedIds(o){const all=cvOrder();if(!o.ids)return all.filter(p=>p.inCV).map(p=>p.id);return all.filter(p=>o.ids.includes(p.id)).map(p=>p.id)}
+function cvOrder(){return S.projects.slice().sort((a,b)=>(b.highlight-a.highlight)||((b.end||'9999')+(b.start||'')).localeCompare((a.end||'9999')+(a.start||'')))}
+function cvHtml(o,preview){
+  const P=S.profile,l=L[o.lang];
+  const projs=cvSelectedIds(o).map(id=>S.projects.find(p=>p.id===id)).filter(Boolean).slice(0,o.max);
+  const anyAnon=projs.some(p=>isAnon(p,o));
+  const ci=(lab,v)=>v?`<div class="ci"><small>${esc(lab)}</small>${esc(v)}</div>`:'';
+  let side='';
+  if(P.photo)side+=`<img class="photo" src="${esc(P.photo)}" alt="">`;
+  const cont=`${ci('E-mail',P.email)}${ci(o.lang==='en'?'Phone':'Telefoon',P.phone)}${ci(l.location,P.location)}${ci('Web',url(P.website))}${ci('LinkedIn',url(P.linkedin))}${ci(l.kvk,P.kvk)}`;if(cont)side+=`<h2>${l.contact}</h2>${cont}`;
+  if(P.availability)side+=`<h2>${l.availability}</h2><div>${esc(P.availability)}</div>`;
+  if(P.skills.length)side+=`<h2>${l.skills}</h2><ul>${P.skills.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
+  if(P.software.length)side+=`<h2>${l.software}</h2><div class="tg">${P.software.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`;
+  if(P.certs.length)side+=`<h2>${l.certs}</h2><ul>${P.certs.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
+  if(P.languages.length)side+=`<h2>${l.languages}</h2>${P.languages.map(s=>{const[a,b]=pipe(s);return`<div class="lang"><span>${esc(a)}</span><span>${esc(b||'')}</span></div>`}).join('')}`;
+  let main=`<h1>${esc(P.name||'Naam')}</h1>${P.title?`<div class="ttl">${esc(P.title)}</div>`:''}`;
+  if(P.summary)main+=`<h2>${l.profile}</h2><div class="sum">${para(P.summary)}</div>`;
+  if(projs.length){main+=`<h2>${l.projects}</h2>`+projs.map(p=>{const sc=scrubber(p,o);const cn=clientName(p,o);
+    const meta=[cn?esc(cn):'',p.role?`<i>${esc(sc(p.role))}</i>`:''].filter(Boolean).join(' <i>·</i> ');
+    const tools=o.tools?[...(p.tools||[])].map(sc).join(' · '):'';
+    return`<div class="proj"><div class="ph"><span class="pt">${esc(sc(p.title))}</span><span class="pp">${esc(period(p,o.lang))}</span></div>${meta?`<div class="pm">${meta}</div>`:''}${p.summary?`<p class="ps">${esc(sc(p.summary))}</p>`:''}${tools?`<div class="pk">${esc(tools)}</div>`:''}</div>`}).join('')}
+  if(o.xp&&P.experience.length)main+=`<h2>${l.experience}</h2><div class="xp">${P.experience.map(s=>{const[d,f,org,n]=pipe(s);return`<div class="d">${esc(d)}</div><div><b>${esc(f||'')}</b>${org?` <span class="o">— ${esc(org)}</span>`:''}${n?`<div class="n">${esc(n)}</div>`:''}</div>`}).join('')}</div>`;
+  if(o.edu&&P.education.length)main+=`<h2>${l.education}</h2><div class="xp">${P.education.map(s=>{const[d,f,org]=pipe(s);return`<div class="d">${esc(d)}</div><div><b>${esc(f||'')}</b>${org?` <span class="o">— ${esc(org)}</span>`:''}</div>`}).join('')}</div>`;
+  if(anyAnon)main+=`<div class="note">${l.ndaNote}</div>`;
+  return docShell('CV '+(P.name||''),CV_CSS,`<div class="page"><aside class="side">${side}</aside><section class="main">${main}</section></div>`,o.accent,o.fs,preview,o.lang);
+}
+
+/* ---------- Portfolio ---------- */
+const PF_CSS=`*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Segoe UI",Calibri,"Helvetica Neue",Arial,sans-serif;color:#1d2733;background:#d6dae0;font-size:10pt;line-height:1.48;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:A4;margin:15mm 15mm 16mm 15mm;@bottom-right{content:counter(page);font:8pt "Segoe UI",Arial,sans-serif;color:#8a929c}}
+.doc{width:210mm;margin:20px auto;background:#fff;padding:15mm;box-shadow:0 3px 16px rgba(0,0,0,.18)}
+@media print{body{background:#fff}.doc{width:auto;margin:0;padding:0;box-shadow:none}}
+.cover{min-height:255mm;display:flex;flex-direction:column;justify-content:center;border-left:3.5mm solid var(--a);padding:0 0 0 11mm;break-after:page}
+.cover .k{text-transform:uppercase;letter-spacing:3px;color:var(--a);font-weight:700;font-size:10pt}
+.cover h1{font-size:30pt;margin:3mm 0 1mm;line-height:1.1;color:#141c26}
+.cover .t{font-size:14pt;color:#4a5562}
+.cover .s{margin-top:12mm;max-width:150mm;font-size:10.5pt;color:#333d49}
+.cover .c{margin-top:14mm;font-size:9.5pt;color:#5b6573;line-height:1.7}
+h2.sec{font-size:9pt;text-transform:uppercase;letter-spacing:1.5px;color:var(--a);margin:0 0 4mm;padding-bottom:1.5mm;border-bottom:.8pt solid #c9d6e4}
+table.idx{width:100%;border-collapse:collapse;font-size:9pt;margin-bottom:4mm}
+table.idx th{text-align:left;font-weight:600;color:#5b6573;font-size:8pt;text-transform:uppercase;letter-spacing:.6px;padding:1.5mm 2mm;border-bottom:1pt solid #1d2733}
+table.idx td{padding:1.8mm 2mm;border-bottom:.5pt solid #e1e5ea;vertical-align:top}
+table.idx td:first-child{white-space:nowrap;color:#5b6573}
+table.idx tr{break-inside:avoid}
+.note{font-size:8.5pt;color:#7a828d;font-style:italic;margin:0 0 10mm}
+.idxw{break-after:page}
+.proj{margin:0 0 10mm}
+.proj.np{break-before:page}
+.ph{break-inside:avoid;break-after:avoid}
+.num{font-size:8pt;color:var(--a);font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.proj h3{font-size:15pt;margin:1mm 0 3mm;line-height:1.2;color:#141c26}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm 6mm;background:#eef3f8;background:color-mix(in srgb,var(--a) 7%,#fff);border-left:1mm solid var(--a);padding:3.5mm 4.5mm;margin-bottom:4mm}
+.meta small{display:block;color:#6b7380;font-size:7pt;text-transform:uppercase;letter-spacing:.8px}
+.meta div{font-size:9.3pt;font-weight:600;color:#1d2733}
+.lead{font-size:10.5pt;color:#2b3542;font-weight:500;margin:0 0 3mm}
+h4{font-size:8.5pt;text-transform:uppercase;letter-spacing:1px;color:var(--a);margin:4mm 0 1.5mm;break-after:avoid}
+.proj p{margin:0 0 2mm}
+ul{margin:0;padding-left:5mm}li{margin:.8mm 0}
+.tg{display:flex;flex-wrap:wrap;gap:1.5mm;margin-top:4mm}.tg span{font-size:8pt;padding:.4mm 2.2mm;border-radius:3mm;border:.6pt solid #c9d6e4;color:#3d4753}`;
+function pfProjects(o){const fromY=parseInt(o.from)||0;return S.projects.filter(p=>(!o.tag||(p.tags||[]).includes(o.tag))&&(!fromY||parseInt((p.end||'9999').slice(0,4))>=fromY))}
+function pfSelected(o){return pfProjects(o).filter(p=>o.ids?o.ids.includes(p.id):p.inPortfolio)}
+function pfHtml(o,preview){
+  const P=S.profile,l=L[o.lang];const projs=pfSelected(o);const anyAnon=projs.some(p=>isAnon(p,o));
+  let b='';
+  if(o.cover){b+=`<section class="cover"><div class="k">${l.portfolio}</div><h1>${esc(P.name||'')}</h1>${P.title?`<div class="t">${esc(P.title)}</div>`:''}
+    ${o.prof&&P.summary?`<div class="s">${para(P.summary)}</div>`:''}
+    <div class="c">${[P.email,P.phone,url(P.website),url(P.linkedin),P.kvk?l.kvk+' '+P.kvk:''].filter(Boolean).map(esc).join('<br>')}<br>${esc(l.nProjects(projs.length))} · ${esc(new Date().toLocaleDateString(o.lang==='en'?'en-GB':'nl-NL',{month:'long',year:'numeric'}))}</div></section>`}
+  if(o.idx&&projs.length){b+=`<section class="idxw"><h2 class="sec">${l.overview}</h2><table class="idx"><thead><tr><th>${l.period}</th><th>${l.project}</th><th>${l.client}</th><th>${l.role}</th></tr></thead><tbody>`+
+    projs.map(p=>{const sc=scrubber(p,o);return`<tr><td>${esc(period(p,o.lang))}</td><td>${esc(sc(p.title))}</td><td>${esc(clientName(p,o))}</td><td>${esc(sc(p.role))}</td></tr>`}).join('')+`</tbody></table>${anyAnon?`<p class="note">${l.ndaNote}</p>`:''}</section>`}
+  b+=projs.map((p,i)=>{const sc=scrubber(p,o);
+    const m=[[l.client,clientName(p,o)],[l.period,period(p,o.lang)],[l.role,sc(p.role)],[l.sector,p.sector],[l.location,sc(locName(p,o))],[l.engagement,l.eng[p.engagement]||p.engagement],[l.scale,sc(p.scale)],[l.team,p.team]].filter(x=>x[1]);
+    const tags=[...(p.tags||[]),...(p.tools||[])].map(sc);
+    return`<article class="proj${o.np&&(i>0||o.idx||o.cover)?' np':''}"><div class="ph"><div class="num">${l.project} ${String(i+1).padStart(2,'0')}</div><h3>${esc(sc(p.title))}</h3>
+      <div class="meta">${m.map(([k,v])=>`<div><small>${esc(k)}</small>${esc(v)}</div>`).join('')}</div></div>
+      ${p.summary?`<p class="lead">${esc(sc(p.summary))}</p>`:''}
+      ${p.assignment?`<h4>${l.assignment}</h4>${para(sc(p.assignment))}`:''}
+      ${p.activities.length?`<h4>${l.activities}</h4><ul>${p.activities.map(x=>`<li>${esc(sc(x))}</li>`).join('')}</ul>`:''}
+      ${p.results.length?`<h4>${l.results}</h4><ul>${p.results.map(x=>`<li>${esc(sc(x))}</li>`).join('')}</ul>`:''}
+      ${tags.length?`<div class="tg">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}</article>`}).join('');
+  if(!o.idx&&anyAnon)b+=`<p class="note">${l.ndaNote}</p>`;
+  if(!projs.length)b+=`<p style="color:#888">—</p>`;
+  return docShell(l.portfolio+' '+(P.name||''),PF_CSS,`<div class="doc">${b}</div>`,o.accent,1,preview,o.lang);
+}
+function pfMarkdown(o){
+  const P=S.profile,l=L[o.lang];const projs=pfSelected(o);let s=`# ${l.portfolio} — ${P.name||''}\n\n`;
+  if(P.title)s+=`**${P.title}**\n\n`;if(o.prof&&P.summary)s+=P.summary.trim()+'\n\n';
+  s+=[P.email,P.phone,url(P.website),url(P.linkedin)].filter(Boolean).join(' · ')+'\n\n';
+  if(projs.some(p=>isAnon(p,o)))s+=`_${l.ndaNote}_\n\n`;
+  s+=`## ${l.overview}\n\n| ${l.period} | ${l.project} | ${l.client} | ${l.role} |\n|---|---|---|---|\n`;
+  projs.forEach(p=>{const sc=scrubber(p,o);s+=`| ${period(p,o.lang)} | ${sc(p.title).replace(/\|/g,'/')} | ${clientName(p,o).replace(/\|/g,'/')} | ${sc(p.role).replace(/\|/g,'/')} |\n`});
+  projs.forEach(p=>{const sc=scrubber(p,o);s+=`\n---\n\n## ${sc(p.title)}\n\n`;
+    [[l.client,clientName(p,o)],[l.period,period(p,o.lang)],[l.role,sc(p.role)],[l.sector,p.sector],[l.location,sc(locName(p,o))],[l.scale,sc(p.scale)],[l.team,p.team]].filter(x=>x[1]).forEach(([k,v])=>s+=`- **${k}:** ${v}\n`);
+    if(p.summary)s+=`\n${sc(p.summary)}\n`;if(p.assignment)s+=`\n### ${l.assignment}\n\n${sc(p.assignment)}\n`;
+    if(p.activities.length)s+=`\n### ${l.activities}\n\n`+p.activities.map(x=>'- '+sc(x)).join('\n')+'\n';
+    if(p.results.length)s+=`\n### ${l.results}\n\n`+p.results.map(x=>'- '+sc(x)).join('\n')+'\n';
+    const t=[...(p.tags||[]),...(p.tools||[])].map(sc);if(t.length)s+=`\n_${t.join(' · ')}_\n`});
+  return s;
+}
+
+/* ---------- preview ---------- */
+const pv={};
+function showPreview(wrapSel,html,onload){
+  const wrap=$(wrapSel);let f=wrap.querySelector('iframe');if(!f){f=document.createElement('iframe');f.title='Voorbeeld';wrap.appendChild(f)}
+  const fit=()=>{const s=Math.min(1,(wrap.clientWidth||794)/794);f.style.transform=`scale(${s})`;wrap.style.height=Math.ceil((parseFloat(f.style.height)||1123)*s)+'px'};
+  pv[wrapSel]=fit;
+  f.onload=()=>{const d=f.contentDocument;if(!d)return;const h=Math.max(1123,d.documentElement.scrollHeight);f.style.height=h+'px';fit();onload&&onload(d)};
+  f.style.height=f.style.height||'1123px';fit();f.srcdoc=html;
+}
+window.addEventListener('resize',()=>Object.values(pv).forEach(fn=>fn()));
+function printFrame(wrapSel){const f=$(wrapSel+' iframe');if(!f)return;try{f.contentWindow.focus();f.contentWindow.print()}catch(e){alert('Printen vanuit voorbeeld lukt niet in deze browser; gebruik "Open in tabblad".')}}
+function openTab(html){const w=window.open(URL.createObjectURL(new Blob([html],{type:'text/html'})),'_blank');if(!w)alert('Pop-up geblokkeerd. Gebruik "Download HTML".')}
+
+/* ---------- CV opties ---------- */
+let cvO=Object.assign({lang:'nl',accent:'#1f4e79',anonAll:false,max:4,fs:1,xp:true,edu:true,tools:true,ids:null},LS.get('pf_cvopt',{}));
+function renderCvOpts(){
+  $('#cvLang').value=cvO.lang;$('#cvAccent').value=cvO.accent;$('#cvAnon').checked=cvO.anonAll;$('#cvMax').value=cvO.max;$('#cvFs').value=Math.round(cvO.fs*100);$('#cvFsLbl').textContent=Math.round(cvO.fs*100)+'%';
+  $('#cvXp').checked=cvO.xp;$('#cvEdu').checked=cvO.edu;$('#cvTools').checked=cvO.tools;
+  const sel=cvSelectedIds(cvO);let n=0;
+  $('#cvSel').innerHTML=cvOrder().map(p=>{const on=sel.includes(p.id);if(on)n++;const over=on&&n>cvO.max;
+    return`<label><input type="checkbox" value="${esc(p.id)}" ${on?'checked':''}><span>${p.highlight?'★ ':''}${esc(p.title)}${over?' <b style="color:#b42318">(boven max.)</b>':''}<small>${esc(period(p,'nl'))}${p.confidential?' · NDA':''}</small></span></label>`}).join('')||'<div class="hint" style="padding:6px">Nog geen projecten.</div>';
+}
+function readCvOpts(){cvO.lang=$('#cvLang').value;cvO.accent=$('#cvAccent').value;cvO.anonAll=$('#cvAnon').checked;cvO.max=Math.max(1,Math.min(10,parseInt($('#cvMax').value)||4));cvO.fs=(parseInt($('#cvFs').value)||100)/100;
+  cvO.xp=$('#cvXp').checked;cvO.edu=$('#cvEdu').checked;cvO.tools=$('#cvTools').checked;cvO.ids=$$('#cvSel input:checked').map(i=>i.value);LS.set('pf_cvopt',cvO)}
+let cvT;function updateCv(){clearTimeout(cvT);cvT=setTimeout(()=>showPreview('#cvPv',cvHtml(cvO,true),d=>{const pg=d.querySelector('.page');$('#cvWarn').hidden=!(pg&&pg.scrollHeight>1125)}),120)}
+$('#v-cv .opts').addEventListener('input',e=>{if(e.target.id==='cvReset')return;readCvOpts();$('#cvFsLbl').textContent=Math.round(cvO.fs*100)+'%';if(e.target.closest('#cvSel')||e.target.id==='cvMax')renderCvOpts();updateCv()});
+$('#cvReset').onclick=()=>{cvO.ids=null;LS.set('pf_cvopt',cvO);renderCvOpts();updateCv()};
+$('#cvPrint').onclick=()=>printFrame('#cvPv');
+$('#cvOpen').onclick=()=>openTab(cvHtml(cvO,false));
+$('#cvDl').onclick=()=>download(safeName('CV '+(S.profile.name||''))+'.html',cvHtml(cvO,false),'text/html');
+
+/* ---------- Portfolio opties ---------- */
+let pfO=Object.assign({lang:'nl',accent:'#1f4e79',anonAll:false,cover:true,idx:true,prof:true,np:false,tag:'',from:'',ids:null},LS.get('pf_pfopt',{}));
+function renderPfOpts(){
+  fillTagSelect($('#pfTag'));
+  $('#pfLang').value=pfO.lang;$('#pfAccent').value=pfO.accent;$('#pfAnon').checked=pfO.anonAll;$('#pfCover').checked=pfO.cover;$('#pfIdx').checked=pfO.idx;$('#pfProf').checked=pfO.prof;$('#pfPage').checked=pfO.np;$('#pfTag').value=pfO.tag;$('#pfFrom').value=pfO.from;
+  const sel=pfSelected(pfO).map(p=>p.id);
+  $('#pfSel').innerHTML=pfProjects(pfO).map(p=>`<label><input type="checkbox" value="${esc(p.id)}" ${sel.includes(p.id)?'checked':''}><span>${esc(p.title)}<small>${esc(period(p,'nl'))}${p.confidential?' · NDA':''}</small></span></label>`).join('')||'<div class="hint" style="padding:6px">Geen projecten binnen dit filter.</div>';
+}
+function readPfOpts(e){const prevTag=pfO.tag,prevFrom=pfO.from;
+  pfO.lang=$('#pfLang').value;pfO.accent=$('#pfAccent').value;pfO.anonAll=$('#pfAnon').checked;pfO.cover=$('#pfCover').checked;pfO.idx=$('#pfIdx').checked;pfO.prof=$('#pfProf').checked;pfO.np=$('#pfPage').checked;pfO.tag=$('#pfTag').value;pfO.from=$('#pfFrom').value;
+  if(e&&e.target.closest('#pfSel')){const vis=pfProjects(pfO).map(p=>p.id);const keep=(pfO.ids||S.projects.filter(p=>p.inPortfolio).map(p=>p.id)).filter(id=>!vis.includes(id));pfO.ids=keep.concat($$('#pfSel input:checked').map(i=>i.value))}
+  LS.set('pf_pfopt',pfO);return prevTag!==pfO.tag||prevFrom!==pfO.from}
+let pfT;function updatePf(){clearTimeout(pfT);pfT=setTimeout(()=>showPreview('#pfPv',pfHtml(pfO,true)),150)}
+$('#v-portfolio .opts').addEventListener('input',e=>{if(readPfOpts(e))renderPfOpts();updatePf()});
+$('#pfAll').onclick=()=>{pfO.ids=S.projects.map(p=>p.id);LS.set('pf_pfopt',pfO);renderPfOpts();updatePf()};
+$('#pfNone').onclick=()=>{pfO.ids=[];LS.set('pf_pfopt',pfO);renderPfOpts();updatePf()};
+$('#pfPrint').onclick=()=>printFrame('#pfPv');
+$('#pfOpen').onclick=()=>openTab(pfHtml(pfO,false));
+$('#pfDl').onclick=()=>download(safeName('Portfolio '+(S.profile.name||''))+'.html',pfHtml(pfO,false),'text/html');
+$('#pfMd').onclick=()=>download(safeName('Portfolio '+(S.profile.name||''))+'.md',pfMarkdown(pfO),'text/markdown');
+
+/* ---------- instellingen ---------- */
+function fillSettings(){$('#sOwner').value=cfg.owner;$('#sRepo').value=cfg.repo;$('#sBranch').value=cfg.branch;$('#sFolder').value=cfg.folder;$('#sToken').value=cfg.token;
+  $('#bPush').hidden=!(isGH()&&Object.keys(LS.get('pf_files',{})).length)}
+function msg(el,html,cls){$(el).innerHTML=html?`<div class="alert ${cls||''}">${html}</div>`:''}
+$('#sSave').onclick=()=>{cfg={owner:$('#sOwner').value.trim(),repo:$('#sRepo').value.trim(),branch:$('#sBranch').value.trim()||'main',folder:$('#sFolder').value.trim(),token:$('#sToken').value.trim()};LS.set('pf_cfg',cfg);msg('#sMsg','');loadAll().then(fillSettings)};
+$('#sClear').onclick=()=>{if(!confirm('Token uit deze browser wissen? Je werkt daarna lokaal.'))return;cfg.token='';LS.set('pf_cfg',cfg);fillSettings();loadAll()};
+$('#sTest').onclick=async()=>{const t={owner:$('#sOwner').value.trim(),repo:$('#sRepo').value.trim(),token:$('#sToken').value.trim()};
+  if(!t.owner||!t.repo||!t.token){msg('#sMsg','Vul eigenaar, repository en token in.');return}
+  msg('#sMsg','Testen…','info');
+  try{const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(t.owner)}/${encodeURIComponent(t.repo)}`,{cache:'no-store',headers:{Authorization:'Bearer '+t.token,Accept:'application/vnd.github+json'}});
+    if(!r.ok){msg('#sMsg','Geen toegang ('+r.status+'). Controleer naam en token-rechten.');return}
+    const j=await r.json();const canWrite=j.permissions?j.permissions.push:undefined;
+    if(!j.private)msg('#sMsg','<b>Let op: deze repository is PUBLIEK.</b> Echte klantnamen van NDA-projecten zijn dan voor iedereen zichtbaar. Maak de repo privé of gebruik een aparte privé data-repo.');
+    else msg('#sMsg','Verbinding OK ✓ — privé-repository'+(canWrite===false?', maar <b>zonder schrijfrechten</b>.':'.'),canWrite===false?'':'ok');
+  }catch(e){msg('#sMsg','Verbinding mislukt: '+esc(e.message))}};
+$('#bBackup').onclick=()=>{const data={exported:new Date().toISOString(),profile:profToMd(S.profile),projects:S.projects.map(p=>({id:p.id,md:projToMd(p)}))};
+  download('Portfolio backup '+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data,null,1),'application/json')};
+$('#bRestore').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!confirm(`Back-up terugzetten? ${d.projects?.length||0} projecten worden toegevoegd of overschreven.`))return;
+    $('#bMsg').textContent='Bezig…';
+    if(d.profile){S.profile=mdToProf(d.profile);S.profileSha=await store.write(fp('Profile.md'),d.profile,S.profileSha,'Back-up teruggezet: profiel')}
+    for(const x of d.projects||[]){const p=mdToProj(x.md);p.id=slug(x.id||p.id||p.title);const ex=S.projects.find(q=>q.id===p.id);p.path=fp('Projects/'+p.id+'.md');p.sha=ex?ex.sha:null;
+      if(!ex&&isGH()){const r=await store.read(p.path);if(r)p.sha=r.sha}await saveProject(p)}
+    $('#bMsg').textContent='Back-up teruggezet ✓';renderAll()}catch(err){$('#bMsg').textContent='';alert('Terugzetten mislukt: '+err.message)}};
+$('#bImport').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let n=0;
+  try{for(const f of fs){const p=mdToProj(await f.text());if(!p.title)p.title=f.name.replace(/\.md$/i,'');p.id='';p.path=null;p.sha=null;await saveProject(p);n++}
+    $('#bMsg').textContent=n+' project(en) geïmporteerd ✓';renderAll()}catch(err){alert('Import mislukt: '+err.message)}};
+$('#bPush').onclick=async()=>{const files=LS.get('pf_files',{});const keys=Object.keys(files);if(!confirm(keys.length+' lokale bestanden naar GitHub kopiëren? Bestaande bestanden met dezelfde naam worden overschreven.'))return;
+  $('#bMsg').textContent='Kopiëren…';
+  try{for(const k of keys){const ex=await store.read(k);await store.write(k,files[k],ex?ex.sha:null,'Import uit lokale modus')}
+    if(confirm('Gekopieerd ✓. Lokale kopie in deze browser verwijderen?'))LS.set('pf_files',{});$('#bMsg').textContent='Klaar ✓';loadAll().then(fillSettings)}
+  catch(err){$('#bMsg').textContent='';alert('Kopiëren mislukt: '+err.message)}};
+
+/* ---------- start ---------- */
+loadAll();
+</script>
+</body>
+</html>
