@@ -102,7 +102,7 @@ code{background:#f1f3f6;padding:1px 5px;border-radius:4px;font-size:12px}
 <section class="view on" id="v-projects">
   <div class="toolbar">
     <button class="b p" id="btnNew">+ Nieuw project</button>
-    <input type="text" id="q" placeholder="Zoeken…">
+    <input type="search" id="q" name="pf-zoek" placeholder="Zoeken…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore readonly onfocus="this.removeAttribute('readonly')">
     <select id="fNda"><option value="">Alle projecten</option><option value="nda">Alleen NDA</option><option value="pub">Alleen openbaar</option></select>
     <select id="fTag"><option value="">Alle tags</option></select>
     <span class="hint" id="count"></span>
@@ -227,7 +227,7 @@ code{background:#f1f3f6;padding:1px 5px;border-radius:4px;font-size:12px}
       <label class="f">Branch<input type="text" id="sBranch" placeholder="main"></label>
       <label class="f">Map in repository<input type="text" id="sFolder" placeholder="Portfolio"></label>
     </div>
-    <label class="f">Personal access token <span class="hint">— fine-grained token, alleen deze repo, recht "Contents: Read and write". Wordt alleen in deze browser bewaard.</span><input type="password" id="sToken" autocomplete="off"></label>
+    <label class="f">Personal access token <span class="hint">— fine-grained token, alleen deze repo, recht "Contents: Read and write". Wordt alleen in deze browser bewaard.</span><input type="password" id="sToken" name="pf-token" autocomplete="new-password" data-lpignore="true" data-1p-ignore></label>
     <div class="row">
       <button class="b p" id="sSave">Opslaan &amp; laden</button>
       <button class="b" id="sTest">Test verbinding</button>
@@ -440,9 +440,9 @@ function renderAll(){renderList();fillProfile();if(curView==='cv')renderCvOpts()
 /* ---------- labels ---------- */
 const MON={nl:['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
 const L={
- nl:{profile:'Profiel',skills:'Kerncompetenties',projects:'Geselecteerde projecten',experience:'Werkervaring',education:'Opleiding',certs:'Certificeringen',languages:'Talen',software:'Software & tools',contact:'Contact',present:'heden',client:'Opdrachtgever',role:'Rol',period:'Periode',location:'Locatie',sector:'Sector',assignment:'Opdracht',activities:'Werkzaamheden',results:'Resultaten',tools:'Normen & tools',scale:'Omvang',team:'Team',engagement:'Type',ndaNote:'Opdrachtgevers van projecten onder geheimhoudingsplicht zijn geanonimiseerd. Referenties zijn op aanvraag beschikbaar.',conf:'(vertrouwelijk)',clientRef:'de opdrachtgever',portfolio:'Projectportfolio',overview:'Projectoverzicht',availability:'Beschikbaarheid',kvk:'KvK',project:'Project',nProjects:n=>n+(n===1?' project':' projecten'),print:'Print / PDF',
+ nl:{profile:'Profiel',skills:'Kerncompetenties',projects:'Uitgelichte projecten',experience:'Werkervaring',education:'Opleiding',certs:'Certificeringen',languages:'Talen',software:'Software & tools',contact:'Contact',present:'heden',client:'Opdrachtgever',role:'Rol',period:'Periode',location:'Locatie',sector:'Sector',assignment:'Opdracht',activities:'Werkzaamheden',results:'Resultaten',tools:'Normen & tools',scale:'Omvang',team:'Team',engagement:'Type',ndaNote:'Opdrachtgevers van projecten onder geheimhoudingsplicht zijn geanonimiseerd. Referenties zijn op aanvraag beschikbaar.',conf:'(vertrouwelijk)',clientRef:'de opdrachtgever',portfolio:'Projectportfolio',overview:'Projectoverzicht',availability:'Beschikbaarheid',kvk:'KvK',project:'Project',nProjects:n=>n+(n===1?' project':' projecten'),print:'Print / PDF',
    eng:{'ZZP':'Freelance','Detachering':'Detachering','Loondienst':'Loondienst','Eigen initiatief':'Eigen initiatief'}},
- en:{profile:'Profile',skills:'Core competencies',projects:'Selected projects',experience:'Experience',education:'Education',certs:'Certifications',languages:'Languages',software:'Software & tools',contact:'Contact',present:'present',client:'Client',role:'Role',period:'Period',location:'Location',sector:'Sector',assignment:'Assignment',activities:'Activities',results:'Results',tools:'Standards & tools',scale:'Scale',team:'Team',engagement:'Type',ndaNote:'Client names of projects under non-disclosure agreements have been anonymised. References are available on request.',conf:'(confidential)',clientRef:'the client',portfolio:'Project portfolio',overview:'Project overview',availability:'Availability',kvk:'Chamber of Commerce',project:'Project',nProjects:n=>n+(n===1?' project':' projects'),print:'Print / PDF',
+ en:{profile:'Profile',skills:'Core competencies',projects:'Featured projects',experience:'Experience',education:'Education',certs:'Certifications',languages:'Languages',software:'Software & tools',contact:'Contact',present:'present',client:'Client',role:'Role',period:'Period',location:'Location',sector:'Sector',assignment:'Assignment',activities:'Activities',results:'Results',tools:'Standards & tools',scale:'Scale',team:'Team',engagement:'Type',ndaNote:'Client names of projects under non-disclosure agreements have been anonymised. References are available on request.',conf:'(confidential)',clientRef:'the client',portfolio:'Project portfolio',overview:'Project overview',availability:'Availability',kvk:'Chamber of Commerce',project:'Project',nProjects:n=>n+(n===1?' project':' projects'),print:'Print / PDF',
    eng:{'ZZP':'Freelance','Detachering':'Secondment','Loondienst':'Employed','Eigen initiatief':'Own initiative'}}
 };
 function fmtMonth(m,lang){if(!m)return'';const[y,mo]=m.split('-');return mo?MON[lang][+mo-1]+' '+y:y}
@@ -661,7 +661,7 @@ function pfHtml(o,preview){
   let b='';
   if(o.cover){b+=`<section class="cover"><div class="k">${l.portfolio}</div><h1>${esc(P.name||'')}</h1>${P.title?`<div class="t">${esc(P.title)}</div>`:''}
     ${o.prof&&P.summary?`<div class="s">${para(P.summary)}</div>`:''}
-    <div class="c">${[P.email,P.phone,url(P.website),url(P.linkedin),P.kvk?l.kvk+' '+P.kvk:''].filter(Boolean).map(esc).join('<br>')}<br>${esc(l.nProjects(projs.length))} · ${esc(new Date().toLocaleDateString(o.lang==='en'?'en-GB':'nl-NL',{month:'long',year:'numeric'}))}</div></section>`}
+    <div class="c">${[P.email,P.phone,url(P.website),url(P.linkedin),P.kvk?l.kvk+' '+P.kvk:''].filter(Boolean).map(esc).join('<br>')}<br>${esc(new Date().toLocaleDateString(o.lang==='en'?'en-GB':'nl-NL',{month:'long',year:'numeric'}))}</div></section>`}
   if(o.idx&&projs.length){b+=`<section class="idxw"><h2 class="sec">${l.overview}</h2><table class="idx"><thead><tr><th>${l.period}</th><th>${l.project}</th><th>${l.client}</th><th>${l.role}</th></tr></thead><tbody>`+
     projs.map(p=>{const sc=scrubber(p,o);return`<tr><td>${esc(period(p,o.lang))}</td><td>${esc(sc(p.title))}</td><td>${esc(clientName(p,o))}</td><td>${esc(sc(p.role))}</td></tr>`}).join('')+`</tbody></table>${anyAnon?`<p class="note">${l.ndaNote}</p>`:''}</section>`}
   b+=projs.map((p,i)=>{const sc=scrubber(p,o);
@@ -704,7 +704,7 @@ function showPreview(wrapSel,html,onload){
   f.style.height=f.style.height||'1123px';fit();f.srcdoc=html;
 }
 window.addEventListener('resize',()=>Object.values(pv).forEach(fn=>fn()));
-function printFrame(wrapSel){const f=$(wrapSel+' iframe');if(!f)return;try{f.contentWindow.focus();f.contentWindow.print()}catch(e){alert('Printen vanuit voorbeeld lukt niet in deze browser; gebruik "Open in tabblad".')}}
+function printDoc(html){const w=window.open(URL.createObjectURL(new Blob([html.replace('</body>','<script>addEventListener("load",()=>setTimeout(()=>print(),400))<\/script></body>')],{type:'text/html'})),'_blank');if(!w)alert('Pop-up geblokkeerd. Sta pop-ups toe voor deze site, of gebruik "Download HTML" en print daarvandaan.')}
 function openTab(html){const w=window.open(URL.createObjectURL(new Blob([html],{type:'text/html'})),'_blank');if(!w)alert('Pop-up geblokkeerd. Gebruik "Download HTML".')}
 
 /* ---------- CV opties ---------- */
@@ -721,7 +721,7 @@ function readCvOpts(){cvO.lang=$('#cvLang').value;cvO.accent=$('#cvAccent').valu
 let cvT;function updateCv(){clearTimeout(cvT);cvT=setTimeout(()=>showPreview('#cvPv',cvHtml(cvO,true),d=>{const pg=d.querySelector('.page');$('#cvWarn').hidden=!(pg&&pg.scrollHeight>1125)}),120)}
 $('#v-cv .opts').addEventListener('input',e=>{if(e.target.id==='cvReset')return;readCvOpts();$('#cvFsLbl').textContent=Math.round(cvO.fs*100)+'%';if(e.target.closest('#cvSel')||e.target.id==='cvMax')renderCvOpts();updateCv()});
 $('#cvReset').onclick=()=>{cvO.ids=null;LS.set('pf_cvopt',cvO);renderCvOpts();updateCv()};
-$('#cvPrint').onclick=()=>printFrame('#cvPv');
+$('#cvPrint').onclick=()=>printDoc(cvHtml(cvO,false));
 $('#cvOpen').onclick=()=>openTab(cvHtml(cvO,false));
 $('#cvDl').onclick=()=>download(safeName('CV '+(S.profile.name||''))+'.html',cvHtml(cvO,false),'text/html');
 
@@ -741,7 +741,7 @@ let pfT;function updatePf(){clearTimeout(pfT);pfT=setTimeout(()=>showPreview('#p
 $('#v-portfolio .opts').addEventListener('input',e=>{if(readPfOpts(e))renderPfOpts();updatePf()});
 $('#pfAll').onclick=()=>{pfO.ids=S.projects.map(p=>p.id);LS.set('pf_pfopt',pfO);renderPfOpts();updatePf()};
 $('#pfNone').onclick=()=>{pfO.ids=[];LS.set('pf_pfopt',pfO);renderPfOpts();updatePf()};
-$('#pfPrint').onclick=()=>printFrame('#pfPv');
+$('#pfPrint').onclick=()=>printDoc(pfHtml(pfO,false));
 $('#pfOpen').onclick=()=>openTab(pfHtml(pfO,false));
 $('#pfDl').onclick=()=>download(safeName('Portfolio '+(S.profile.name||''))+'.html',pfHtml(pfO,false),'text/html');
 $('#pfMd').onclick=()=>download(safeName('Portfolio '+(S.profile.name||''))+'.md',pfMarkdown(pfO),'text/markdown');
@@ -780,6 +780,8 @@ $('#bPush').onclick=async()=>{const files=LS.get('pf_files',{});const keys=Objec
   catch(err){$('#bMsg').textContent='';alert('Kopiëren mislukt: '+err.message)}};
 
 /* ---------- start ---------- */
+const clearSearch=()=>{if($('#q').value){$('#q').value='';renderList()}};
+window.addEventListener('pageshow',()=>{clearSearch();setTimeout(clearSearch,600)});
 loadAll();
 </script>
 </body>
